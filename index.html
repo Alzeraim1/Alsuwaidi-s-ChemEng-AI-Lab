@@ -1,426 +1,342 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Alsuwaidi's ChemEng-AI Lab</title>
-<meta name="description" content="Research group of Ahmad Alsuwaidi — bridging chemical reaction engineering, CFD/DEM modeling, and machine learning for cleaner industrial processes." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alsuwaidi's ChemEng·AI Lab</title>
+<meta name="claude:search" content="Academic website of a chemical engineering research lab at UAE University led by Dr. Ahmad Alsuwaidi. Covers the lab's introduction, research and educational background, digital twin and combustion research, publications with citation counts, courses taught, collaborations and open positions. Magenta and yellow design built around a simulated reactor temperature field. Also: faculty page, research group homepage.">
+<meta name="description" content="Dr. Ahmad Alsuwaidi's research group at UAE University. We combine reactor simulation, experiments and machine learning to build fast digital twins of industrial reactors.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alsuwaidi's ChemEng·AI Lab">
+<meta property="og:description" content="Digital twins of industrial reactors, at United Arab Emirates University.">
+<meta property="og:url" content="https://alsuwaidi-chemeng-ailab.netlify.app/">
+<meta property="og:image" content="https://alsuwaidi-chemeng-ailab.netlify.app/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root {
-    --ink: #0a1014;
-    --ink-soft: #36444c;
-    --paper: #f3f1ea;
-    --paper-warm: #ebe7dc;
-    --line: #c9c3b4;
-    --reactor: #1f6f6b;        /* deep teal — reactor / catalysis */
-    --reactor-bright: #2fb6a8;
-    --ember: #e0532f;          /* combustion accent */
-    --grid: rgba(31,111,107,0.10);
-    --white: #fbfaf6;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  ::selection { background: var(--reactor); color: var(--white); }
-
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
-
-  /* ---- nav ---- */
-  nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(243,241,234,0.86);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { font-family: 'Space Grotesk'; font-weight: 700; letter-spacing: -0.02em; font-size: 0.98rem; display: flex; align-items: center; gap: 10px; }
-  .brand .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 0 4px rgba(224,83,47,0.18); }
-  .navlinks { display: flex; gap: 28px; font-size: 0.9rem; }
-  .navlinks a { color: var(--ink-soft); text-decoration: none; font-weight: 500; transition: color .2s; }
-  .navlinks a:hover { color: var(--reactor); }
-  @media (max-width: 640px) { .navlinks { gap: 18px; } .navlinks a.hide-sm { display: none; } }
-
-  /* ---- hero ---- */
-  header.hero {
-    position: relative;
-    padding: 92px 0 76px;
-    border-bottom: 1px solid var(--line);
-    background:
-      linear-gradient(transparent 0 0) padding-box,
-      var(--paper);
-    overflow: hidden;
-  }
-  header.hero::before {
-    content: ""; position: absolute; inset: 0;
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 34px 34px;
-    mask-image: radial-gradient(ellipse 80% 70% at 75% 30%, #000 0%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 75% 30%, #000 0%, transparent 75%);
-    pointer-events: none;
-  }
-  .hero .wrap { position: relative; }
-  .eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--reactor); margin-bottom: 22px; display: flex; align-items: center; gap: 12px;
-  }
-  .eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--reactor); }
-  h1.title {
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
-    font-size: clamp(2.5rem, 6vw, 4.4rem);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    max-width: 14ch;
-  }
-  h1.title em { font-style: italic; color: var(--reactor); }
-  .lede {
-    margin-top: 26px; max-width: 52ch;
-    font-size: clamp(1.02rem, 1.6vw, 1.22rem);
-    color: var(--ink-soft);
-  }
-  .hero-meta {
-    margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px;
-  }
-  .chip {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem; letter-spacing: 0.02em;
-    padding: 7px 13px; border: 1px solid var(--line); border-radius: 100px;
-    background: var(--white); color: var(--ink-soft);
-  }
-
-  /* ---- stat band ---- */
-  .stats { border-bottom: 1px solid var(--line); background: var(--paper-warm); }
-  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .stat { padding: 30px 18px; border-right: 1px solid var(--line); }
-  .stat:last-child { border-right: none; }
-  .stat .n { font-family: 'Fraunces', serif; font-size: 2.4rem; font-weight: 600; line-height: 1; color: var(--reactor); }
-  .stat .l { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-top: 9px; }
-  @media (max-width: 640px) {
-    .stats .wrap { grid-template-columns: repeat(2, 1fr); }
-    .stat:nth-child(2) { border-right: none; }
-    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
-  }
-
-  /* ---- sections ---- */
-  section { padding: 84px 0; border-bottom: 1px solid var(--line); }
-  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 42px; }
-  .sec-num { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--ember); letter-spacing: 0.1em; }
-  h2 { font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(1.7rem, 3.4vw, 2.5rem); letter-spacing: -0.01em; }
-
-  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; }
-  @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; gap: 40px; } }
-  .about-body p { margin-bottom: 18px; font-size: 1.05rem; color: var(--ink-soft); max-width: 60ch; }
-  .about-body p strong { color: var(--ink); font-weight: 600; }
-
-  .profile-card {
-    border: 1px solid var(--line); background: var(--white);
-    padding: 28px; position: relative;
-  }
-  .profile-card::before {
-    content: ""; position: absolute; top: -1px; left: -1px; width: 40px; height: 40px;
-    border-top: 2px solid var(--reactor); border-left: 2px solid var(--reactor);
-  }
-  .profile-photo {
-    width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
-    border: 1px solid var(--line); margin-bottom: 20px;
-    background: var(--paper-warm);
-    display: block;
-  }
-  .profile-card h3 { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 600; }
-  .profile-card .role { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--reactor); letter-spacing: 0.06em; margin: 6px 0 18px; }
-  .kv { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.9rem; }
-  .kv .k { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); min-width: 78px; padding-top: 2px; }
-  .kv .v { color: var(--ink); }
-  .kv .v a { color: var(--reactor); text-decoration: none; border-bottom: 1px solid transparent; }
-  .kv .v a:hover { border-bottom-color: var(--reactor); }
-
-  /* themes */
-  .themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); }
-  @media (max-width: 820px) { .themes { grid-template-columns: 1fr; } }
-  .theme { padding: 32px 26px; border-right: 1px solid var(--line); position: relative; transition: background .25s; }
-  .theme:last-child { border-right: none; }
-  @media (max-width: 820px) { .theme { border-right: none; border-bottom: 1px solid var(--line); } .theme:last-child { border-bottom: none; } }
-  .theme:hover { background: var(--white); }
-  .theme .tn { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ember); letter-spacing: 0.1em; }
-  .theme h4 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.18rem; margin: 14px 0 10px; line-height: 1.2; }
-  .theme p { font-size: 0.92rem; color: var(--ink-soft); }
-
-  /* publications */
-  .pub-list { display: flex; flex-direction: column; }
-  .pub {
-    display: grid; grid-template-columns: 64px 1fr auto; gap: 22px; align-items: start;
-    padding: 26px 0; border-top: 1px solid var(--line); transition: background .2s;
-  }
-  .pub:hover { background: var(--white); }
-  .pub:hover .pub-year { color: var(--ember); }
-  .pub-year { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 600; color: var(--ink); line-height: 1; padding-top: 2px; transition: color .2s; }
-  .pub-main h4 { font-family: 'Space Grotesk'; font-weight: 600; font-size: 1.06rem; line-height: 1.35; letter-spacing: -0.01em; }
-  .pub-main h4 a { color: var(--ink); text-decoration: none; }
-  .pub-main h4 a:hover { color: var(--reactor); }
-  .pub-authors { font-size: 0.88rem; color: var(--ink-soft); margin-top: 7px; }
-  .pub-authors b { color: var(--ink); font-weight: 600; }
-  .pub-venue { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--reactor); margin-top: 8px; letter-spacing: 0.01em; }
-  .pub-cite { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink-soft); white-space: nowrap; text-align: right; padding-top: 4px; }
-  .pub-cite b { color: var(--ember); font-size: 0.95rem; }
-  @media (max-width: 640px) {
-    .pub { grid-template-columns: 48px 1fr; gap: 16px; }
-    .pub-cite { grid-column: 2; text-align: left; padding-top: 2px; }
-    .pub-year { font-size: 1.2rem; }
-  }
-
-  /* contact / footer */
-  footer { padding: 70px 0 48px; }
-  .foot-grid { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 28px; }
-  .foot-cta { font-family: 'Fraunces', serif; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 500; max-width: 18ch; line-height: 1.1; }
-  .foot-cta a { color: var(--reactor); text-decoration: none; border-bottom: 2px solid var(--reactor); }
-  .foot-links { display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
-  .foot-links a { color: var(--ink-soft); text-decoration: none; }
-  .foot-links a:hover { color: var(--reactor); }
-  .colophon { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--ink-soft); letter-spacing: 0.04em; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-
-  /* members */
-  .members { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-  @media (max-width: 720px) { .members { grid-template-columns: 1fr; } }
-  .member { padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .member .mrole { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ember); }
-  .member h4 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.2rem; margin: 8px 0 6px; }
-  .member p { font-size: 0.9rem; color: var(--ink-soft); }
-  .members-note { margin-top: 22px; font-size: 0.95rem; color: var(--ink-soft); }
-
-  /* join */
-  #join { background: var(--ink); color: var(--white); border-bottom: none; }
-  #join h2 { color: var(--white); }
-  #join .sec-num { color: var(--reactor-bright); }
-  .join-lede { font-size: 1.1rem; color: #c5cdd0; max-width: 56ch; margin-bottom: 38px; }
-  .openings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 34px; }
-  @media (max-width: 720px) { .openings { grid-template-columns: 1fr; } }
-  .opening { border: 1px solid rgba(255,255,255,0.14); padding: 26px; background: rgba(255,255,255,0.03); transition: border-color .25s, background .25s; }
-  .opening:hover { border-color: var(--reactor-bright); background: rgba(47,182,168,0.06); }
-  .opening .otag { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--reactor-bright); }
-  .opening h4 { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 600; margin: 12px 0 10px; color: var(--white); }
-  .opening p { font-size: 0.94rem; color: #b8c0c4; }
-
-  .uaeu-hero { margin-top: 40px; display: flex; align-items: center; gap: 16px; }
-  .uaeu-hero img { height: 38px; width: auto; }
-  .uaeu-hero span { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); border-left: 1px solid var(--line); padding-left: 16px; }
-  @media (max-width: 560px) { .uaeu-hero { flex-direction: column; align-items: flex-start; gap: 12px; } .uaeu-hero span { border-left: none; padding-left: 0; } }
-  .foot-logo img { height: 44px; width: auto; margin-bottom: 14px; }
-  .join-cta { font-family: 'JetBrains Mono', monospace; font-size: 0.92rem; color: #c5cdd0; }
-  .join-cta a { color: var(--reactor-bright); text-decoration: none; border-bottom: 1px solid var(--reactor-bright); }
-
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
-    html { scroll-behavior: auto; }
-  }
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* Palette is taken from the temperature colour map used in the lab's own simulations. */
+:root{color-scheme:light;--ink:#1f0c3b;--soft:#51446a;--mag:#781c6d;--hot:#fbb61a;--line:#dcd3e2;--tint:#f8f1f7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,dl,dd,ul,ol,figure{margin:0;padding:0}
+h1,h2,h3{font-stretch:108%;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.2vw,2.8rem);font-weight:680}
+h3{font-size:1.25rem;font-weight:650;line-height:1.25}
+a{color:var(--mag);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.in{max-width:1180px;margin:auto;padding-inline:max(5vw,20px)}
+.band{padding-block:clamp(56px,8vw,104px)}
+.small{font-size:.9rem;color:var(--soft)}
+.stack>*+*{margin-top:1.1em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <div class="brand"><span class="dot"></span>ChemEng·AI Lab</div>
-    <div class="navlinks">
-      <a href="#about">About</a>
-      <a href="#research" class="hide-sm">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#members" class="hide-sm">Members</a>
-      <a href="#join">Join</a>
-      <a href="flowtwin-ai.html">Consultancy</a>
+<style>
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;padding:12px}
+nav{position:sticky;top:0;z-index:5;background:var(--mag)}
+nav .in{display:flex;align-items:center;gap:28px;min-height:60px}
+nav a{color:#fff;text-decoration:none;white-space:nowrap}
+.brand{font-weight:680;font-stretch:108%;font-size:1.08rem}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;padding:10px;font-size:.95rem;min-height:44px;outline-offset:-3px}
+.links a:hover,.links a.on{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:3px;text-underline-offset:7px}
+@media(max-width:1060px){nav .in{flex-wrap:wrap;gap:0;padding-top:10px}.links{width:100%;margin-left:-10px}}
+</style>
+<a class="skip" href="#about">Skip to content</a>
+<nav aria-label="Main"><div class="in">
+  <a class="brand" href="#top">ChemEng·AI Lab</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#background">Background</a><a href="#education">Education</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#collaborations">Collaborations</a><a href="#join">Join</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{background:var(--mag);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(32px,4vw,56px) clamp(40px,5vw,64px)}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;line-height:1.04}
+.hero .tag{font-size:clamp(1.35rem,2.5vw,1.8rem);font-weight:600;line-height:1.25;color:var(--hot);margin-top:.7em;text-wrap:balance}
+.hero .lead{font-size:1.17rem;margin-top:1.2em;max-width:34em}
+.hero .who{margin-top:1.6em;font-weight:600}
+.hero .who span{display:block;font-weight:400}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:2em}
+.btn{display:inline-block;padding:12px 20px;border-radius:4px;font-weight:650;text-decoration:none;background:var(--hot);color:var(--ink)}
+.btn:hover{background:#ffd062}
+.btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}.btn.alt:hover{background:#ffffff1f}
+.vessel{display:grid;grid-template-columns:auto minmax(0,9.5em);gap:18px;justify-content:center}
+.vessel h2{grid-column:1/-1;font-size:1.25rem;font-weight:650}
+.vessel img{height:clamp(400px,68vh,600px);width:auto;max-width:none;min-width:auto}
+.zones{display:grid;grid-template-rows:39% 22% 39%;font-size:.95rem;line-height:1.35}
+.zones li{list-style:none;align-self:center}.zones b{display:block}
+.hero figcaption{grid-column:1/-1;font-size:.86rem;line-height:1.45;color:#f6e3f2;max-width:27em}
+@media(max-width:1000px){.hero .in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.vessel img{height:400px}}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.vessel{justify-content:start}.vessel img{height:400px}}
+</style>
+<header class="hero" id="top"><div class="in">
+  <div>
+    <h1>Alsuwaidi's ChemEng·AI Lab</h1>
+    <p class="tag">We predict what happens inside industrial reactors</p>
+    <p class="lead">We combine reactor simulation, laboratory experiments and machine learning to build digital twins: fast, physics-based models that engineers can question in real time.</p>
+    <p class="who">Led by Dr. Ahmad Alsuwaidi<span>Chemical and Petroleum Engineering, United Arab Emirates University</span></p>
+    <div class="go"><a class="btn" href="#research">See the research</a><a class="btn alt" href="#collaborations">Work with us</a></div>
+  </div>
+  <figure class="vessel">
+    <h2>Temperature inside an FCC regenerator</h2>
+    <img src="img/field-hero.webp" width="760" height="1839" alt="Simulated temperature field in a tall reactor vessel: dark and cooler at the bottom, with a bright hotspot at the left wall just above the dense bed">
+    <ul class="zones">
+      <li><b>Dilute region</b>Hot gas leaves the bed</li>
+      <li><b>Bubble region</b>A hotspot forms at the wall, near 960 K</li>
+      <li><b>Dense region</b>Coke starts to burn, near 900 K</li>
+    </ul>
+    <figcaption>From our CFD simulation of an industrial unit. Width is stretched for clarity.</figcaption>
+  </figure>
+</div></header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(28px,6vw,80px);align-items:start}
+.about img{width:100%;border-radius:4px}
+.about figcaption{margin-top:14px;line-height:1.45}.about figcaption b{display:block;font-size:1.15rem}
+.about .lead{font-size:1.25rem;line-height:1.5}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about figure{max-width:340px}}
+</style>
+<main>
+<section class="band" id="about"><div class="in about">
+  <figure>
+    <img src="ahmad.jpg" width="960" height="1200" alt="Portrait of Dr. Ahmad Alsuwaidi">
+    <figcaption><b>Dr. Ahmad Alsuwaidi</b>Assistant Professor and lab lead<br><a href="mailto:a.alsuwaidi@uaeu.ac.ae">a.alsuwaidi@uaeu.ac.ae</a><br><a href="https://scholar.google.com/citations?user=KtdQtNMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a></figcaption>
+  </figure>
+  <div class="stack">
+    <h2>About the lab</h2>
+    <p class="lead">Fuels, chemicals and clean water all depend on reactors and process units that nobody can see inside while they run. Operators work from a handful of sensors, and the detailed simulations that could fill the gaps take hours.</p>
+    <p>Our lab works on closing that gap. We start from the physics, using computational fluid dynamics (CFD) and experiments to learn how heat, flow and reactions behave in a real unit. We then train machine-learning models on that knowledge, so the full picture can be predicted in under a second instead of hours.</p>
+    <p>Our main test case is the fluid catalytic cracking (FCC) regenerator, the refinery unit that burns carbon deposits off used catalyst so it can work again. It is hard to model, it matters to every refinery that runs one, and it accounts for a large share of a refinery's CO₂. The methods we develop there are meant to carry over to other gas–solid reactors.</p>
+    <p>The lab is based in the Department of Chemical and Petroleum Engineering at United Arab Emirates University in Al Ain. We work with industry, teach the next generation of process engineers, and are now recruiting our first postdoctoral researcher and PhD students.</p>
+  </div>
+</div></section>
+
+<style>
+#background{background:var(--tint)}
+.bg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);margin-top:36px}
+.path{list-style:none;border-top:2px solid var(--ink)}
+.path li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid #cfc0d4}
+.path time{font-weight:600;color:var(--mag);font-variant-numeric:tabular-nums}
+.path p{font-size:.98rem;color:var(--soft);margin-top:3px}
+@media(max-width:820px){.bg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.path li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band" id="background"><div class="in">
+  <h2>Research background</h2>
+  <div class="bg">
+    <div class="stack">
+      <p>Dr. Alsuwaidi's research began with materials. During his master's at Pennsylvania State University he worked on metal–organic frameworks, porous crystals whose pores can be shaped to separate very similar hydrocarbons.</p>
+      <p>For his PhD at Monash University, in partnership with Sinopec, he moved from the pore to the plant. Working under Prof. Lian Zhang and Dr. Shibo Kuang, he studied how coke burns on spent catalyst from two industrial refineries, built a CFD model of a full-scale regenerator and checked it against published plant data. He then compressed 113 of those simulations into a surrogate model that predicts the temperature field from the operating conditions.</p>
+      <p>The thesis reached three main findings:</p>
+      <ul style="padding-left:1.15em">
+        <li>CO₂ is close to inert when coke burns in an oxygen–CO₂ mixture. Differences from burning in air come mainly from how fast oxygen diffuses.</li>
+        <li style="margin-top:.6em">A convolutional autoencoder captures local hotspots that the standard linear method misses.</li>
+        <li style="margin-top:.6em">The same approach works for temperature and gas composition, in both air and oxy-fuel operation.</li>
+      </ul>
+    </div>
+    <div><h3 style="margin-bottom:14px">Experience</h3><ol class="path">
+      <li><time>Since Nov 2026</time><div><h3>Assistant Professor and lab lead</h3><p>United Arab Emirates University. Also serves on the University's AI implementation committee.</p></div></li>
+      <li><time>2022–2026</time><div><h3>Digital Twin Developer and CFD Specialist</h3><p>Sinopec and the Clean Solid Fuel Group, Monash University, alongside the PhD.</p></div></li>
+      <li><time>2021–2022</time><div><h3>Visiting Researcher</h3><p>Dubai Police. Led a small team on a forensic chemistry project using GC-MS.</p></div></li>
+      <li><time>2019–2022</time><div><h3>Research and Teaching Assistant</h3><p>United Arab Emirates University.</p></div></li>
+    </ol></div>
+  </div>
+</div></section>
+
+<style>
+.edu{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
+.edu li{border-top:2px solid var(--ink);padding-top:18px}
+.edu time{font-weight:600;color:var(--mag)}
+.edu h3{font-size:1.45rem;margin:6px 0 4px}
+.edu p+p{margin-top:10px;font-size:.98rem;color:var(--soft)}
+@media(max-width:820px){.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="education" style="padding-bottom:0"><div class="in">
+  <h2>Educational background</h2>
+  <ol class="edu">
+    <li><time>2022–2026</time><h3>PhD in Engineering</h3><p>Monash University, Melbourne, Australia</p><p>Thesis: Surrogate Model Development of an Industrial FCC Regenerator Using CFD-Driven Reduced-Order Modeling and Machine Learning. In partnership with Sinopec, supervised by Prof. Lian Zhang and Dr. Shibo Kuang.</p></li>
+    <li><time>2019–2020</time><h3>MSc in Chemical Engineering</h3><p>Pennsylvania State University, USA</p><p>Thesis: Metal–Organic Framework Synthesis for Hydrocarbon Separation.</p></li>
+    <li><time>2015–2019</time><h3>BSc in Chemical Engineering</h3><p>Pennsylvania State University, USA</p><p>Dean's List, 2016 to 2019.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.theme{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center;margin-top:clamp(44px,6vw,80px)}
+.theme h3{font-size:clamp(1.4rem,2.6vw,1.8rem)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--ink);color:#fff;padding:clamp(20px,3vw,32px);border-radius:4px}
+.pair div{text-align:center;font-size:.95rem;line-height:1.35}.pair img{height:clamp(240px,30vw,330px);width:auto;margin:0 auto 14px;filter:drop-shadow(0 0 1px #fff)}
+.pair b{display:block}.pair figcaption{grid-column:1/-1;font-size:.86rem;line-height:1.45;color:#e6daf0}
+.speed{background:var(--hot);margin-top:clamp(48px,7vw,88px)}
+.speed .in{padding-block:clamp(36px,5vw,60px)}
+.speed dl{display:grid;gap:14px;margin-top:24px}
+.speed dl div{display:grid;grid-template-columns:13em minmax(0,1fr);gap:16px;align-items:center}
+.speed dd{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.3rem;white-space:nowrap}
+.speed i{display:block;height:34px;background:var(--ink)}
+.speed p{margin-top:20px;max-width:46em;font-size:.95rem}
+@media(max-width:760px){.theme{grid-template-columns:minmax(0,1fr)}.theme figure{order:2}.speed dl div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section id="research" style="padding-top:clamp(56px,8vw,104px)"><div class="in">
+  <h2>Research</h2>
+  <div class="theme" style="margin-top:36px">
+    <div class="stack">
+      <h3>Digital twins of industrial reactors</h3>
+      <p>We train autoencoders and regression models on CFD data so that three inputs, inlet oxygen, inlet temperature and coke content, return a complete temperature field. The prototype has its own interface, which also marks hotspots that shorten catalyst life.</p>
+      <p>Next steps are physics-informed neural networks, more operating variables, and twins that keep learning from plant data.</p>
+      <p><a href="https://doi.org/10.1016/j.ceja.2026.101286" target="_blank" rel="noopener">Read the 2026 paper</a></p>
+    </div>
+    <figure class="pair">
+      <div><img src="img/field-cfd.webp" width="520" height="1258" loading="lazy" alt="Temperature field from the CFD simulation"><b>CFD simulation</b>6 to 8 hours</div>
+      <div><img src="img/field-rf.webp" width="520" height="1258" loading="lazy" alt="Very similar temperature field predicted by the machine-learning surrogate"><b>Our surrogate</b>About 0.08 seconds</div>
+      <figcaption>The best-predicted of the cases held back from training, using the random forest model. Colour runs from about 902 K (dark) to 915 K (pale).</figcaption>
+    </figure>
+  </div>
+  <div class="theme">
+    <figure class="pair">
+      <div><img src="img/field-air.webp" width="520" height="1258" loading="lazy" alt="Temperature field for air firing with a bright hotspot at the right wall"><b>Air</b>Sharper hotspot</div>
+      <div><img src="img/field-oxy.webp" width="520" height="1258" loading="lazy" alt="Temperature field for oxy-fuel firing, cooler and more even"><b>Oxy-fuel</b>Cooler and more even</div>
+      <figcaption>CFD temperature fields for one operating case, shown on the same colour scale.</figcaption>
+    </figure>
+    <div class="stack">
+      <h3>Catalyst regeneration and cleaner combustion</h3>
+      <p>Burning coke in oxygen and recycled CO₂ instead of air leaves a flue gas that is ready for carbon capture. We measure how the coke burns in the laboratory, then use CFD to see what changes at refinery scale.</p>
+      <p>Results in Dr. Alsuwaidi's thesis suggest an existing unit could keep its thermal behaviour after switching, with modest oxygen enrichment and a warmer inlet gas.</p>
+      <p><a href="https://doi.org/10.3390/pr13061718" target="_blank" rel="noopener">Read the 2025 paper</a></p>
     </div>
   </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">UAE University · Chemical &amp; Petroleum Engineering</div>
-    <h1 class="title">Reaction engineering, <em>rewritten</em> by data.</h1>
-    <p class="lede">We model what happens inside reactors — coke combustion, particle–fluid flow, catalyst regeneration — and pair physics-based simulation with machine learning to make industrial processes cleaner, faster, and predictable.</p>
-    <div class="hero-meta">
-      <span class="chip">CFD / DEM modeling</span>
-      <span class="chip">FCC regeneration</span>
-      <span class="chip">Digital twins</span>
-      <span class="chip">Catalysis &amp; MOFs</span>
+  <div class="theme" style="grid-template-columns:minmax(0,1fr)">
+    <div class="stack" style="max-width:44em">
+      <h3>Porous materials for separation</h3>
+      <p>Hierarchical metal–organic frameworks combine small pores that select molecules with larger ones that let them move quickly. Earlier work grew finned frameworks on cellulose to separate n-hexane from 1-hexene, two hydrocarbons that boil at almost the same temperature.</p>
+      <p><a href="https://doi.org/10.1039/D1CC04548B" target="_blank" rel="noopener">Read the 2021 paper</a></p>
     </div>
-    <div class="uaeu-hero">
-      <img src="uaeu-logo.png" alt="United Arab Emirates University" onerror="this.style.display='none'">
-      <span>Department of Chemical &amp; Petroleum Engineering</span>
-    </div>
-  </div>
-</header>
-
-<div class="stats">
-  <div class="wrap">
-    <div class="stat"><div class="n">5</div><div class="l">Publications</div></div>
-    <div class="stat"><div class="n">77</div><div class="l">Citations</div></div>
-    <div class="stat"><div class="n">2</div><div class="l">h-index</div></div>
-    <div class="stat"><div class="n">2026</div><div class="l">Latest work</div></div>
   </div>
 </div>
-
-<section id="about">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">01</span><h2>About the lab</h2></div>
-    <div class="about-grid">
-      <div class="about-body">
-        <p>Based in the <strong>Department of Chemical &amp; Petroleum Engineering at United Arab Emirates University</strong>, Alsuwaidi's ChemEng·AI Lab works at the seam between <strong>classical chemical reaction engineering</strong> and <strong>modern computational methods</strong>. Our central question is simple to state and hard to answer: what really happens inside an industrial reactor, and can we predict it well enough to control it?</p>
-        <p>Much of our work centers on <strong>fluid catalytic cracking (FCC) regenerators</strong> — the units where spent catalyst is restored by burning off coke. We study coke oxidation under conventional and oxy-fuel conditions, combining computational fluid dynamics with bench-scale experiments to map temperature, flow, and reaction fields that are otherwise invisible. This work has been carried out in close collaboration with industry, including <strong>Sinopec</strong>.</p>
-        <p>Increasingly, we let <strong>machine learning carry the load</strong>. By pairing convolutional autoencoders with data-driven models, we build digital twins that predict full reactor temperature fields in a fraction of the time a full simulation would take — turning hours of computation into near-instant prediction.</p>
-        <p>The group's work also reaches into <strong>materials</strong>: hierarchical metal–organic frameworks and their pore engineering for selective adsorption and separation.</p>
-      </div>
-      <aside class="profile-card">
-        <img class="profile-photo" src="ahmad.jpg" alt="Ahmad Alsuwaidi"
-             onerror="this.style.display='none'">
-        <h3>Ahmad Alsuwaidi</h3>
-        <div class="role">Lab Lead · Chemical Engineering</div>
-        <div class="kv"><span class="k">Focus</span><span class="v">Reaction engineering, catalysis, AI for process modeling</span></div>
-        <div class="kv"><span class="k">Methods</span><span class="v">CFD, DEM, machine learning, experiment</span></div>
-        <div class="kv"><span class="k">Affil.</span><span class="v">UAE University · Chemical &amp; Petroleum Eng.</span></div>
-        <div class="kv"><span class="k">Industry</span><span class="v">Collaboration with Sinopec</span></div>
-        <div class="kv"><span class="k">Scholar</span><span class="v"><a href="https://scholar.google.com/citations?user=KtdQtNMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></span></div>
-      </aside>
-    </div>
-  </div>
+<div class="speed"><div class="in">
+  <h2>From a working day to a blink</h2>
+  <dl>
+    <div><dt>One CFD simulation</dt><dd><i style="width:72%"></i>6–8 h</dd></div>
+    <div><dt>One surrogate prediction</dt><dd><i style="width:2px"></i>0.08 s</dd></div>
+  </dl>
+  <p>That is roughly 300,000 times faster. Building the training set of 113 simulations took about 678 hours of computing, a cost paid once. The second bar is drawn far wider than true scale so that it can be seen.</p>
+</div></div>
 </section>
 
-<section id="research">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">02</span><h2>Research themes</h2></div>
-    <div class="themes">
-      <div class="theme">
-        <div class="tn">/ 01</div>
-        <h4>Catalyst regeneration &amp; combustion</h4>
-        <p>Coke oxidation in FCC regenerators under O₂/N₂ and O₂/CO₂ atmospheres, combining CFD with experimental analysis to understand and optimize regeneration.</p>
-      </div>
-      <div class="theme">
-        <div class="tn">/ 02</div>
-        <h4>AI-driven digital twins</h4>
-        <p>Convolutional autoencoder dimensionality reduction plus machine learning to predict reactor temperature fields fast enough for real-time, twin-based operation.</p>
-      </div>
-      <div class="theme">
-        <div class="tn">/ 03</div>
-        <h4>Functional materials &amp; separation</h4>
-        <p>Hierarchical MOF pore engineering and finned, cellulose-supported frameworks for the selective adsorption of close-boiling hydrocarbons.</p>
-      </div>
-    </div>
+<style>
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:32px 0 8px}
+.nums b{display:block;font-size:clamp(2.6rem,8vw,4.8rem);font-weight:700;line-height:1;color:var(--mag);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.pubs{list-style:none;border-top:2px solid var(--ink);margin-top:32px}
+.pubs li{display:grid;grid-template-columns:4em minmax(0,1fr) 7em;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.pubs h3 a{color:var(--ink);text-decoration-color:var(--line)}.pubs h3 a:hover{color:var(--mag)}
+.pubs p{font-size:.95rem;color:var(--soft);margin-top:6px}.pubs p b{color:var(--ink)}
+.pubs .c{text-align:right;line-height:1.2;font-size:.95rem}.pubs .c b{display:block;font-size:1.7rem;color:var(--mag)}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px clamp(28px,6vw,80px);margin-top:44px}
+.more ul{padding-left:1.1em}.more li+li{margin-top:.7em}.more h3{margin-bottom:.6em}
+@media(max-width:640px){.pubs li{grid-template-columns:minmax(0,1fr);gap:4px}.pubs .c{text-align:left}.pubs .c b{display:inline;font-size:1.1rem}}
+</style>
+<section class="band" id="publications"><div class="in">
+  <h2>Publications</h2>
+  <div class="nums">
+    <div><b>94</b>citations</div><div><b>3</b>h-index</div><div><b>4</b>journal papers</div>
   </div>
-</section>
-
-<section id="publications">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">03</span><h2>Publications</h2></div>
-    <div class="pub-list">
-
-      <article class="pub">
-        <div class="pub-year">2026</div>
-        <div class="pub-main">
-          <h4><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=KtdQtNMAAAAJ&citation_for_view=KtdQtNMAAAAJ:3fE2CSJIrl8C" target="_blank" rel="noopener">Fast prediction of FCC regenerator temperature fields using a digital twin based on convolutional autoencoder dimensionality reduction and machine learning</a></h4>
-          <div class="pub-authors"><b>A. Alsuwaidi</b>, J.N.V. Salvilla, J. Rong, M. Atef, R. Yang, Q. Liu, S. Kuang, et al.</div>
-          <div class="pub-venue">Chemical Engineering Journal Advances · vol. 27, 101286</div>
-        </div>
-        <div class="pub-cite">new</div>
-      </article>
-
-      <article class="pub">
-        <div class="pub-year">2025</div>
-        <div class="pub-main">
-          <h4><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=KtdQtNMAAAAJ&citation_for_view=KtdQtNMAAAAJ:UebtZRa9Y70C" target="_blank" rel="noopener">Integrated CFD and experimental analysis of coke oxidation in FCC catalyst regeneration under O₂/N₂ and O₂/CO₂</a></h4>
-          <div class="pub-authors"><b>A. Alsuwaidi</b>, S. Yang, A.B. Appiagyei, J.N.V. Salvilla, N. Ahmad, H. Song, et al.</div>
-          <div class="pub-venue">Processes · vol. 13 (6), 1718</div>
-        </div>
-        <div class="pub-cite"><b>1</b> cite</div>
-      </article>
-
-      <article class="pub">
-        <div class="pub-year">2022</div>
-        <div class="pub-main">
-          <h4><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=KtdQtNMAAAAJ&citation_for_view=KtdQtNMAAAAJ:d1gkVwhDpl0C" target="_blank" rel="noopener">Hierarchical metal–organic framework (MOF) pore engineering</a></h4>
-          <div class="pub-authors">X. Yin, <b>A. Alsuwaidi</b>, X. Zhang</div>
-          <div class="pub-venue">Microporous and Mesoporous Materials · vol. 330, 111633</div>
-        </div>
-        <div class="pub-cite"><b>71</b> cites</div>
-      </article>
-
-      <article class="pub">
-        <div class="pub-year">2021</div>
-        <div class="pub-main">
-          <h4><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=KtdQtNMAAAAJ&citation_for_view=KtdQtNMAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener">Finned hierarchical MOFs supported on cellulose for the selective adsorption of n-hexane and 1-hexene</a></h4>
-          <div class="pub-authors">X. Yin, J. Zha, S. Gregor, S. Ding, <b>A. Alsuwaidi</b>, X. Zhang</div>
-          <div class="pub-venue">Chemical Communications · vol. 57 (100), 13756–13759</div>
-        </div>
-        <div class="pub-cite"><b>5</b> cites</div>
-      </article>
-
-    </div>
+  <p class="small">From <a href="https://scholar.google.com/citations?user=KtdQtNMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>, 22 December 2026.</p>
+  <ol class="pubs">
+    <li><span>2026</span><div><h3><a href="https://doi.org/10.1016/j.ceja.2026.101286" target="_blank" rel="noopener">Fast prediction of FCC regenerator temperature fields using digital-twin based on convolutional autoencoder dimensionality reduction and machine learning</a></h3><p><b>A. Alsuwaidi</b>, J.N.V. Salvilla, J. Rong, M. Atef, R. Yang, Q. Liu, S. Kuang, L. Zhang</p><p>Chemical Engineering Journal Advances, 27, 101286</p></div><div class="c"><b>2</b> citations</div></li>
+    <li><span>2025</span><div><h3><a href="https://doi.org/10.3390/pr13061718" target="_blank" rel="noopener">Integrated CFD and experimental analysis of coke oxidation in FCC catalyst regeneration under O₂/N₂ and O₂/CO₂</a></h3><p><b>A. Alsuwaidi</b>, S. Yang, A.B. Appiagyei, J.N.V. Salvilla, N. Ahmad, H. Song, Q. Liu, F. Ren, Z. Chen, S. Kuang, L. Zhang</p><p>Processes, 13(6), 1718</p></div><div class="c"><b>4</b> citations</div></li>
+    <li><span>2022</span><div><h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=KtdQtNMAAAAJ&amp;citation_for_view=KtdQtNMAAAAJ:d1gkVwhDpl0C" target="_blank" rel="noopener">Hierarchical metal–organic framework (MOF) pore engineering</a></h3><p>X. Yin, <b>A. Alsuwaidi</b>, X. Zhang</p><p>Microporous and Mesoporous Materials, 330, 111633</p></div><div class="c"><b>83</b> citations</div></li>
+    <li><span>2021</span><div><h3><a href="https://doi.org/10.1039/D1CC04548B" target="_blank" rel="noopener">Finned hierarchical MOFs supported on cellulose for the selective adsorption of n-hexane and 1-hexene</a></h3><p>X. Yin, J. Zha, S. Gregor, S. Ding, <b>A. Alsuwaidi</b>, X. Zhang</p><p>Chemical Communications, 57(100), 13756–13759</p></div><div class="c"><b>5</b> citations</div></li>
+  </ol>
+  <div class="more">
+    <div><h3>Conference presentations</h3><ul>
+      <li>Steam Enhanced Oxyfuel Combustion in Fluid Catalytic Cracking Regenerator: A High Fidelity CFD. International Conference on Climate Action and Sustainability, UAE.</li>
+      <li>Data-Driven Reduced-Order Modeling for Digital Twin Implementation in FCC Catalyst Regeneration. First International Symposium on the Sustainable Processing of Carbon Waste, Australia.</li></ul></div>
+    <div><h3>PhD thesis</h3><p>Surrogate Model Development of an Industrial FCC Regenerator Using CFD-Driven Reduced-Order Modeling and Machine Learning. Monash University, 2026.</p></div>
   </div>
-</section>
+</div></section>
 
-<section id="members">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">04</span><h2>Members</h2></div>
-    <p class="members-note" style="margin-top:0;">Group members will be listed here as the lab grows. We are currently recruiting — see <a href="#join" style="color:var(--reactor);text-decoration:none;border-bottom:1px solid var(--reactor);">open positions</a>.</p>
-  </div>
-</section>
+<style>
+#teaching{background:var(--tint)}
+.teach{list-style:none;border-top:2px solid var(--ink);margin-top:36px}
+.teach li{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 24px;padding:22px 0;border-bottom:1px solid #cfc0d4}
+.teach span{font-weight:600;color:var(--mag)}.teach h3{font-size:1.4rem}.teach p{color:var(--soft);margin-top:4px}
+@media(max-width:640px){.teach li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="teaching"><div class="in">
+  <h2>Teaching</h2>
+  <ul class="teach">
+    <li><span>Currently teaching</span><div><h3>CHME 422 Unit Operations</h3><p>United Arab Emirates University, Spring 2027</p></div></li>
+    <li><span>Currently teaching</span><div><h3>Capstone projects</h3><p>Instructor, United Arab Emirates University</p></div></li>
+    <li><span>Previously taught</span><div><h3>Undergraduate laboratories</h3><p>Teaching assistant, United Arab Emirates University, 2019 to 2022</p></div></li>
+  </ul>
+</div></section>
 
-<section id="join">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">05</span><h2>Join the lab</h2></div>
-    <p class="join-lede">We have new openings for researchers excited about chemical reaction engineering, computational modeling, and machine learning for cleaner industrial processes.</p>
-    <div class="openings">
-      <div class="opening">
-        <div class="otag">Open · Postdoctoral</div>
-        <h4>Postdoctoral Researcher</h4>
-        <p>For candidates with a PhD in chemical engineering or a related field and a strong background in CFD/DEM, reaction engineering, or machine learning applied to process systems.</p>
-      </div>
-      <div class="opening">
-        <div class="otag">Open · Doctoral</div>
-        <h4>PhD Positions</h4>
-        <p>For motivated students with a background in chemical, petroleum, or computational engineering who want to work at the interface of modeling, experiment, and AI.</p>
-      </div>
-    </div>
-    <p class="join-cta">To apply or enquire, email <a href="mailto:a.alsuwaidi@uaeu.ac.ae">a.alsuwaidi@uaeu.ac.ae</a> with your CV and a short statement of interest.</p>
+<style>
+#collaborations{background:var(--mag);color:#fff}
+#collaborations .intro{max-width:40em;margin-top:18px;font-size:1.12rem}
+.partners{list-style:none;margin-top:40px;border-top:2px solid #fff}
+.partners li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:8px 40px;padding:26px 0;border-bottom:1px solid #b277ab}
+.partners h3{font-size:clamp(1.4rem,2.8vw,1.9rem)}.partners span{display:block;color:var(--hot);font-size:.98rem;margin-top:4px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 48px;margin-top:22px}
+@media(max-width:700px){.partners li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="collaborations"><div class="in">
+  <h2>Collaborations</h2>
+  <p class="intro">Our models are only useful if they match real units, so we work closely with the organisations that face these problems every day.</p>
+  <ul class="partners">
+    <li><div><h3>Sinopec</h3><span>Industry collaborator</span></div><p>Partner in the PhD research behind our regenerator digital twin, including spent catalyst from two of its refineries. The partnership continues, with the aim of putting digital twin tools to work on operating plants.</p></li>
+    <li><div><h3>Dubai Police</h3><span>Government collaborator, UAE</span></div><p>A forensic analytical chemistry project using GC-MS in 2021 and 2022, recognised with a Certificate of Appreciation.</p></li>
+  </ul>
+  <h3 style="margin-top:52px;font-size:1.6rem">Start a collaboration</h3>
+  <div class="ways">
+    <p><b>Industry.</b> Bring a reactor or process unit that is hard to measure or slow to simulate.</p>
+    <p><b>Researchers.</b> Join us on experiments, simulation, machine learning or a shared proposal.</p>
+    <p><b>Students.</b> See the open positions below, or ask about a project.</p>
   </div>
-</section>
+  <p style="margin-top:32px"><a class="btn" href="mailto:a.alsuwaidi@uaeu.ac.ae?subject=Collaboration%20with%20the%20ChemEng-AI%20Lab">Email a.alsuwaidi@uaeu.ac.ae</a></p>
+</div></section>
 
-<footer id="contact">
-  <div class="wrap reveal">
-    <div class="foot-logo"><img src="uaeu-logo.png" alt="United Arab Emirates University" onerror="this.style.display='none'"></div>
-    <div class="foot-grid">
-      <div class="foot-cta">Recruiting postdocs &amp; PhD students — or looking to collaborate? <a href="mailto:a.alsuwaidi@uaeu.ac.ae">Get in touch.</a></div>
-      <div class="foot-links">
-        <a href="https://scholar.google.com/citations?user=KtdQtNMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
-        <a href="#join">Open positions</a>
-        <a href="flowtwin-ai.html">Consultancy · FlowTwin ↗</a>
-        <a href="#about">About the lab</a>
-      </div>
-    </div>
-    <div class="colophon">
-      <span>Alsuwaidi's ChemEng·AI Lab</span>
-      <span>Chemical Engineering × Machine Learning</span>
-    </div>
+<section class="band" id="join"><div class="in">
+  <h2>Join the lab</h2>
+  <p style="max-width:42em;margin-top:18px">The lab is new and growing. We are looking for people who enjoy reaction engineering, simulation and machine learning, and who want their work to reach real plants.</p>
+  <div class="more" style="margin-top:32px">
+    <div><h3>Postdoctoral researcher</h3><p>For candidates with a PhD in chemical engineering or a related field and a strong background in CFD or DEM, reaction engineering, or machine learning for process systems.</p></div>
+    <div><h3>PhD students</h3><p>For motivated graduates in chemical, petroleum or computational engineering who want to work across modelling, experiment and AI.</p></div>
   </div>
-</footer>
+  <p style="margin-top:32px">To apply, email <a href="mailto:a.alsuwaidi@uaeu.ac.ae?subject=Application%20to%20the%20ChemEng-AI%20Lab">a.alsuwaidi@uaeu.ac.ae</a> with your CV and a short statement of interest.</p>
+</div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;padding-block:32px}
+footer img{width:250px}
+</style>
+<footer><div class="in">
+  <img src="uaeu-logo.png" width="1200" height="240" alt="United Arab Emirates University">
+  <p class="small">Alsuwaidi's ChemEng·AI Lab<br>Department of Chemical and Petroleum Engineering, Al Ain</p>
+  <p class="small"><a href="https://scholar.google.com/citations?user=KtdQtNMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> &nbsp; <a href="#top">Back to top</a></p>
+</div></footer>
 
 <script>
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+{
+  // Underline the section being read, and keep its link in view on phones.
+  const links=[...document.querySelectorAll('.links a')],row=document.querySelector('.links');
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    links.forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('on',on);
+      if(on)row.scrollTo({left:a.offsetLeft-row.offsetLeft-40,behavior:'smooth'})});
+    if(e.target.id==='top')row.scrollTo({left:0,behavior:'smooth'});
+  }),{rootMargin:'-30% 0px -65% 0px'});
+  document.querySelectorAll('#top,section[id]').forEach(s=>spy.observe(s));
+}
 </script>
-
 </body>
 </html>
